@@ -15,7 +15,7 @@ function roundTo5(cents) {
   return Math.round(cents / 5) * 5;
 }
 
-function billTotal(items, { member = false, serviceCharge = false } = {}) {
+function billTotal(items, { member = false, serviceCharge = false, cashRounding = true, rewardCents = 0 } = {}) {
   // Add up price x qty for every item.
   let subtotal = 0;
   for (const item of items) {
@@ -24,7 +24,7 @@ function billTotal(items, { member = false, serviceCharge = false } = {}) {
 
   // Members get 10% off the subtotal.
   const discount = member ? percentOf(subtotal, MEMBER_DISCOUNT_PCT) : 0;
-  const discounted = subtotal - discount;
+  const discounted = Math.max(0, subtotal - discount - rewardCents);
 
   // Dine-in bills carry a 10% service charge on the discounted subtotal.
   const service = serviceCharge ? percentOf(discounted, SERVICE_CHARGE_PCT) : 0;
@@ -33,7 +33,8 @@ function billTotal(items, { member = false, serviceCharge = false } = {}) {
   const gst = percentOf(discounted, GST_PCT);
 
   // Final amount is rounded to the nearest 5 cents.
-  const total = roundTo5(discounted + service + gst);
+  const beforeRounding = discounted + service + gst;
+  const total = cashRounding ? roundTo5(beforeRounding) : beforeRounding;
 
   return {
     subtotal: subtotal / 100,
@@ -44,4 +45,4 @@ function billTotal(items, { member = false, serviceCharge = false } = {}) {
   };
 }
 
-module.exports = { billTotal };
+if (typeof module !== 'undefined') module.exports = { billTotal };
