@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173e34">
+  <title>Kopi Corner | Cashier</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/bill.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="bar">
+      <div class="brand"><span class="mark" aria-hidden="true">K</span><div>Kopi Corner<small>Cashier &amp; loyalty</small></div></div>
+      <nav aria-label="Workspace">
+        <button data-view="checkout" aria-pressed="true">Checkout</button>
+        <button data-view="members" aria-pressed="false">Members</button>
+        <button data-view="receipts" aria-pressed="false">Receipts</button>
+      </nav>
+      <span class="demo">Demo workspace</span>
+    </div>
+  </header>
+  <main>
+    <p id="status" role="status" class="status"></p>
+    <section id="checkout">
+      <div class="intro"><h1>New order</h1><p>Choose items from the menu and review the bill.</p></div>
+      <div class="checkout-grid">
+        <section aria-labelledby="menu-heading">
+          <div class="section-heading"><h2 id="menu-heading">Menu</h2><div id="filters" class="filters" aria-label="Menu categories"></div></div>
+          <div id="menu" class="menu"></div>
+        </section>
+        <section class="panel order" aria-labelledby="order-heading">
+          <h2 id="order-heading">Current order</h2>
+          <div id="cart" class="cart"></div>
+          <div class="options">
+            <label>Order type<select id="order-type"><option value="takeaway">Takeaway</option><option value="dine-in">Dine in</option></select></label>
+            <label>Payment method<select id="payment"><option value="digital">Card / PayNow</option><option value="cash">Cash</option></select></label>
+          </div>
+          <label>Member<select id="member"><option value="">Guest</option></select></label>
+          <div id="rewards"></div>
+          <div id="totals" class="totals" aria-live="polite"></div>
+          <button id="save-order" class="primary" disabled>Save order</button>
+          <details><summary>Demo billing and rewards rules</summary><p>Members get 10% off. Redeem 10 points for $1 off when the order qualifies. Earn 1 point per whole $1 of food and drinks after discounts. Dine in adds 10% service. The demo calculates 9% GST on the discounted items. Cash totals round to the nearest 5¢.</p></details>
+        </section>
+      </div>
+    </section>
+    <section id="members" hidden>
+      <div class="intro"><h1>Members</h1><p>Add a member and view their points.</p></div>
+      <div class="record-grid">
+        <form id="member-form" class="panel">
+          <h2>Add a member</h2>
+          <label>Name<input name="name" maxlength="60" required placeholder="e.g. Jamie Tan"></label>
+          <label>Member ID<input name="code" maxlength="20" pattern="[A-Za-z0-9\-]+" required placeholder="e.g. JAMIE01"></label>
+          <button class="primary">Add member</button>
+        </form>
+        <div class="panel"><h2>Member directory</h2><div id="member-list"></div></div>
+      </div>
+    </section>
+    <section id="receipts" hidden>
+      <div class="intro"><h1>Receipts</h1><p>Review saved orders and print a copy.</p></div>
+      <div class="record-grid">
+        <div class="panel"><h2>Order history</h2><p id="daily"></p><div id="history"></div></div>
+        <div class="panel receipt-panel"><h2>Receipt</h2><div id="receipt"></div><button id="print" class="primary" hidden>Print receipt</button></div>
+      </div>
+    </section>
+    <footer>Demo data is saved in this browser. Use fictional member details.</footer>
+  </main>
+</body>
+</html>
