@@ -4,6 +4,8 @@
   "description": "Kopi Corner bill calculator",
   "main": "bill.js",
   "scripts": {
+    "start": "node server.js",
+    "build:demo": "node build-demo.js",
     "test": "node --test"
   },
   "license": "UNLICENSED",
